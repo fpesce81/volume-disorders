@@ -6,7 +6,6 @@ import {
   ArrowLeft,
   CheckCircle,
   XCircle,
-  AlertTriangle,
   Info,
   ChevronDown,
   ChevronUp,
@@ -98,8 +97,6 @@ export default function CasesPage() {
       [caseId]: !prev[caseId],
     }));
   };
-
-  const getCaseById = (id: string) => cases.find((c) => c.id === id);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 to-indigo-100">

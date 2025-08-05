@@ -2,19 +2,10 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  Heart,
-  AlertTriangle,
-  Info,
-  CheckCircle,
-  ChevronDown,
-  ChevronUp,
-} from "lucide-react";
+import { ArrowLeft, CheckCircle, ChevronDown, ChevronUp } from "lucide-react";
 
 export default function VenousCongestionPage() {
   const [activeSection, setActiveSection] = useState<string | null>("overview");
-  const [showQuiz, setShowQuiz] = useState(false);
   const [quizAnswer, setQuizAnswer] = useState<number | null>(null);
   const [showQuizAnswer, setShowQuizAnswer] = useState(false);
 
@@ -228,7 +219,9 @@ export default function VenousCongestionPage() {
                     • Splanchnic congestion increases intra-abdominal pressure
                     (&gt;8 mm Hg)
                   </li>
-                  <li>• Denervated kidneys don't show hemodynamic changes</li>
+                  <li>
+                    • Denervated kidneys don&apos;t show hemodynamic changes
+                  </li>
                 </ul>
               </div>
             </div>

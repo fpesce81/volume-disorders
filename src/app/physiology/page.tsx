@@ -2,14 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  Info,
-  AlertTriangle,
-  CheckCircle,
-  ChevronDown,
-  ChevronUp,
-} from "lucide-react";
+import { ArrowLeft, CheckCircle, ChevronDown, ChevronUp } from "lucide-react";
 
 export default function PhysiologyPage() {
   const [activeSection, setActiveSection] = useState<string | null>(

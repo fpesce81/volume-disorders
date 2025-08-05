@@ -2,13 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import {
-  ArrowLeft,
-  Calculator,
-  Info,
-  AlertTriangle,
-  CheckCircle,
-} from "lucide-react";
+import { ArrowLeft, Calculator, Info, CheckCircle } from "lucide-react";
 
 interface CalculatorResult {
   value: number;
@@ -19,12 +13,18 @@ interface CalculatorResult {
 
 export default function CalculatorsPage() {
   const [activeCalculator, setActiveCalculator] = useState<string | null>(null);
-  const [formData, setFormData] = useState<{ [key: string]: any }>({});
+  const [formData, setFormData] = useState<{
+    [key: string]: Record<string, unknown>;
+  }>({});
   const [results, setResults] = useState<{ [key: string]: CalculatorResult }>(
     {}
   );
 
-  const updateFormData = (calculator: string, field: string, value: any) => {
+  const updateFormData = (
+    calculator: string,
+    field: string,
+    value: unknown
+  ) => {
     setFormData((prev) => ({
       ...prev,
       [calculator]: {
@@ -38,8 +38,8 @@ export default function CalculatorsPage() {
     const data = formData.fluidDeficit || {};
     if (!data.weight || !data.currentNa) return;
 
-    const weight = parseFloat(data.weight);
-    const currentNa = parseFloat(data.currentNa);
+    const weight = parseFloat(data.weight as string);
+    const currentNa = parseFloat(data.currentNa as string);
     const targetNa = 140; // Normal sodium
     const totalBodyWater = weight * 0.6; // 60% of body weight
     const waterDeficit = totalBodyWater * ((currentNa - targetNa) / targetNa);
@@ -64,7 +64,7 @@ export default function CalculatorsPage() {
     const data = formData.diureticDose || {};
     if (!data.homeDose || !data.urgency) return;
 
-    const homeDose = parseFloat(data.homeDose);
+    const homeDose = parseFloat(data.homeDose as string);
     let multiplier = 1;
 
     switch (data.urgency) {
@@ -96,16 +96,13 @@ export default function CalculatorsPage() {
 
   const calculateVolumeStatus = () => {
     const data = formData.volumeStatus || {};
-    if (!data.weight || !data.height || !data.age || !data.gender) return;
+    if (!data.weight || !data.height || !data.gender) return;
 
-    const weight = parseFloat(data.weight);
-    const height = parseFloat(data.height);
-    const age = parseFloat(data.age);
+    const weight = parseFloat(data.weight as string);
+    const height = parseFloat(data.height as string);
     const isMale = data.gender === "male";
 
-    // Calculate BMI
-    const heightM = height / 100;
-    const bmi = weight / (heightM * heightM);
+    // Calculate ideal body weight
 
     // Calculate ideal body weight
     let idealWeight = 0;
@@ -330,7 +327,9 @@ export default function CalculatorsPage() {
                           {field.type === "select" ? (
                             <select
                               value={
-                                formData[calculator.id]?.[field.name] || ""
+                                (formData[calculator.id]?.[
+                                  field.name
+                                ] as string) || ""
                               }
                               onChange={(e) =>
                                 updateFormData(
@@ -354,7 +353,9 @@ export default function CalculatorsPage() {
                             <input
                               type={field.type}
                               value={
-                                formData[calculator.id]?.[field.name] || ""
+                                (formData[calculator.id]?.[
+                                  field.name
+                                ] as string) || ""
                               }
                               onChange={(e) =>
                                 updateFormData(

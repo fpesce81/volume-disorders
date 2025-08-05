@@ -1,14 +1,11 @@
-import Image from "next/image";
 import Link from "next/link";
 import {
-  BookOpen,
   Calculator,
   Stethoscope,
   Users,
   ArrowRight,
   Heart,
   Brain,
-  Activity,
 } from "lucide-react";
 
 export default function Home() {
